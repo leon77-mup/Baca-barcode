@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan Barcode</title>
+</head>
+<body>
+
+<h2>Scan Barcode</h2>
+
+<div id="reader" style="width:300px"></div>
+
+<script src="qr.js"></script>
+
+<script>
+function onScanSuccess(decodedText) {
+    window.location.href = "/scan?code=" + decodedText;
+}
+
+function onScanError(error) {
+    // biarin kosong
+}
+
+const html5QrCode = new Html5Qrcode("reader");
+
+Html5Qrcode.getCameras().then(devices => {
+    if (devices && devices.length) {
+        html5QrCode.start(
+            devices[0].id,
+            {
+                fps: 10,
+                qrbox: 250
+            },
+            onScanSuccess,
+            onScanError
+        );
+    } else {
+        alert("Kamera tidak ditemukan");
+    }
+}).catch(err => {
+    alert("Error kamera: " + err);
+});
+</script>
+
+</body>
+</html>
